@@ -1,0 +1,33 @@
+Aggregation and Sorting Assignment
+1. For the below given table: Write a query to group details based on Emp Grade and the Emp Salary should be greater than or equal 20000 and sort based on Emp Salary
+
+  Emp id       Emp Name      Emp Grade     Emp Salary
+
+   1            David            A            35000
+   2            Raj              B            25800
+   3            Vino             A            17600
+   4            Prabha           B            20000
+   5            Guru             A            15000
+
+
+Use Employeedetails;
+
+create table Emps (
+Emp_ID Int Primary Key,
+Emp_Name Varchar(30),
+Emp_Grade Char(5),
+Emp_Salary decimal(15,2)
+);
+
+insert into Emps values (1,"David","A",35000), (2,"Raj","B",25800), (3,"Vino","A",17600),
+(4,"Prabha","B",20000), (5,"Guru","A",15000);
+
+Select * from Emps;
+select * from NewEmployees;
+select Emp_Grade,count(*) from Emps group by Emp_Grade;
+select Emp_Grade,count(*) as No_OF_Emp from Emps group by Emp_Grade;
+
+select Emp_Grade,count(*) as No_OF_Emp from Emps where Emp_Salary>=20000 
+group by Emp_Grade having Emp_Grade='A';
+select Emp_Grade,count(*) as No_OF_Emp from Emps where Emp_Salary>=20000 
+group by Emp_Grade having Emp_Grade='B';
